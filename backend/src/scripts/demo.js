@@ -8,7 +8,9 @@ export async function seedUsers() {
     const passwordHash = await bcrypt.hash("Demo@123", 10);
     await User.updateOne(
       { email },
-      { $set: { name, passwordHash } },
+      process.env.NODE_ENV === "production"
+        ? { $setOnInsert: { name, passwordHash } }
+        : { $set: { name, passwordHash } },
       { upsert: true, runValidators: true },
     );
   }

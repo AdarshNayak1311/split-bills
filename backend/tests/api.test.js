@@ -26,6 +26,25 @@ test("API with an isolated MongoDB database", async (t) => {
     }
   });
   await once(server, "listening");
+  await t.test("health and CORS for the configured frontend only", async () => {
+    const base = "http://127.0.0.1:" + server.address().port;
+    const origin = new URL(process.env.CLIENT_URL || "http://localhost:5173").origin;
+    const health = await fetch(base + "/health");
+    assert.equal(health.status, 200);
+    assert.deepEqual(await health.json(), { ok: true });
+    for (const site of [origin, "https://untrusted.invalid"]) {
+      const result = await fetch(base + "/groups", {
+        method: "OPTIONS",
+        headers: {
+          Origin: site,
+          "Access-Control-Request-Method": "POST",
+          "Access-Control-Request-Headers": "authorization,content-type",
+        },
+      });
+      assert.equal(result.headers.get("access-control-allow-origin"), site === origin ? origin : null);
+      if (site === origin) assert.equal(result.status, 204);
+    }
+  });
   async function request(path, status, token, body) {
     const result = await fetch(
       "http://127.0.0.1:" + server.address().port + path,

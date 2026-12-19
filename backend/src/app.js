@@ -6,7 +6,8 @@ import groups from "./routes/groups.js";
 
 export const app = express();
 app.disable("x-powered-by");
-app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
+const clientOrigin = process.env.CLIENT_URL || "http://localhost:5173";
+app.use(cors({ origin: [new URL(clientOrigin).origin] }));
 app.use(express.json({ limit: "16kb" }));
 app.get("/health", (req, res) => res.json({ ok: true }));
 app.post("/auth/login", login);

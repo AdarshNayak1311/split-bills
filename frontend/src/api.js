@@ -1,7 +1,8 @@
 import axios from "axios";
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000",
-  timeout: 12000,
+  baseURL: import.meta.env.VITE_API_URL,
+  // A sleeping Render free service can take about a minute to wake up.
+  timeout: import.meta.env.PROD ? 90000 : 12000,
 });
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem("token");

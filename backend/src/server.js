@@ -2,6 +2,10 @@ import { connect } from "./config/db.js";
 import { app } from "./app.js";
 
 const port = Number(process.env.PORT || 5000);
+if (process.env.NODE_ENV === "production" && !process.env.CLIENT_URL?.startsWith("https://")) {
+  console.error("Set CLIENT_URL to the HTTPS frontend origin.");
+  process.exit(1);
+}
 if (
   !process.env.JWT_SECRET ||
   process.env.JWT_SECRET === "replace_with_a_long_random_secret"
