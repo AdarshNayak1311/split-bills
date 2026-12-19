@@ -59,18 +59,18 @@ test("API with an isolated MongoDB database", async (t) => {
       await seedUsers();
       await seedUsers();
       assert.equal(await User.countDocuments(), 3);
-      await login("amit", "wrong", 401);
+      await login("adarsh", "wrong", 401);
       await request("/auth/login", 400, null, { email: {}, password: "bad" });
       await request("/users", 401);
       await request("/groups", 401, "invalid");
     },
   );
-  const { token, user } = await login("amit");
-  const riya = await login("riya");
-  const rahul = await login("rahul");
+  const { token, user } = await login("adarsh");
+  const muskan = await login("muskan");
+  const pragya = await login("pragya");
   const a = user._id,
-    b = riya.user._id,
-    c = rahul.user._id;
+    b = muskan.user._id,
+    c = pragya.user._id;
   const absent = new mongoose.Types.ObjectId().toString();
   assert.equal(jwt.verify(token, process.env.JWT_SECRET).sub, a);
   assert.equal(jwt.verify(token, process.env.JWT_SECRET).exp > 0, true);
@@ -87,10 +87,10 @@ test("API with an isolated MongoDB database", async (t) => {
     );
     assert.equal(group.name, "Trip");
     const url = "/groups/" + group._id;
-    assert.equal((await request("/groups", 200, rahul.token)).length, 0);
-    await request(url, 403, rahul.token);
-    await request(url + "/expenses", 403, rahul.token, {});
-    await request(url + "/settlements", 403, rahul.token, {});
+    assert.equal((await request("/groups", 200, pragya.token)).length, 0);
+    await request(url, 403, pragya.token);
+    await request(url + "/expenses", 403, pragya.token, {});
+    await request(url + "/settlements", 403, pragya.token, {});
     await request(url + "/expenses", 400, token, {
       paidBy: c,
       description: "Tea",
@@ -110,7 +110,7 @@ test("API with an isolated MongoDB database", async (t) => {
     [a, b, c],
   );
   const url = "/groups/" + group._id;
-  const read = () => request(url, 200, riya.token);
+  const read = () => request(url, 200, muskan.token);
   const expense = (amount, status = 201) =>
     request(url + "/expenses", status, token, {
       description: " Lunch ",

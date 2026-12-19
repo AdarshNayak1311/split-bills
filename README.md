@@ -57,13 +57,13 @@ The API tests start Express on a free loopback port and use a random `split_bill
 
 | Name | Email | Password |
 | --- | --- | --- |
-| Amit Sharma | amit@example.com | Demo@123 |
-| Riya Verma | riya@example.com | Demo@123 |
-| Rahul Gupta | rahul@example.com | Demo@123 |
+| Adarsh Nayak | adarsh@example.com | Demo@123 |
+| Muskan Sharma | muskan@example.com | Demo@123 |
+| Pragya Gupta | pragya@example.com | Demo@123 |
 
 The seed script upserts these three fictional accounts by unique email, hashing each password with bcryptjs. Repeating it resets the demo names and passwords while preserving IDs, groups and transaction history. The login page can fill both fields with one click.
 
-**Try a complete example.** Sign in as Amit and create Goa Trip with Riya and Rahul. Add Dinner for ₹900.00 paid by Amit. Amit should receive ₹600.00. Each friend owes ₹300.00. Record one suggestion, check the remaining balance and record the second. Everyone should now be settled.
+**Try a complete example.** Sign in as Adarsh and create Goa Trip with Muskan and Pragya. Add Dinner for ₹900.00 paid by Adarsh. Adarsh should receive ₹600.00. Each friend owes ₹300.00. Record one suggestion, check the remaining balance and record the second. Everyone should now be settled.
 
 ## Coverage
 
@@ -128,13 +128,13 @@ The default base URL is `http://localhost:5000`. Send JSON with `Content-Type: a
 **POST /auth/login**
 
 ```json
-{"email":"amit@example.com","password":"Demo@123"}
+{"email":"adarsh@example.com","password":"Demo@123"}
 ```
 
 **POST /groups**
 
 ```json
-{"name":"Goa Trip","memberIds":["riyaId","rahulId"]}
+{"name":"Goa Trip","memberIds":["muskanId","pragyaId"]}
 ```
 
 Names are trimmed to 1–80 characters. At least two distinct existing users are required including the creator.
@@ -142,7 +142,7 @@ Names are trimmed to 1–80 characters. At least two distinct existing users are
 **POST /groups/:id/expenses**
 
 ```json
-{"description":"Dinner","amount":90000,"paidBy":"amitId"}
+{"description":"Dinner","amount":90000,"paidBy":"adarshId"}
 ```
 
 Descriptions are trimmed to 1–160 characters. Amounts must be integers from 100 through 10000000 paise. Any member can enter an expense paid by another member. The verified JWT determines who created the record.
@@ -150,7 +150,7 @@ Descriptions are trimmed to 1–160 characters. Amounts must be integers from 10
 **POST /groups/:id/settlements**
 
 ```json
-{"fromUserId":"riyaId","toUserId":"amitId","amount":30000}
+{"fromUserId":"muskanId","toUserId":"adarshId","amount":30000}
 ```
 
 Any member can record an external payment between two different group members. The amount must be positive whole paise and cannot exceed either the sender’s debt or the receiver’s credit. No money moves through the app.

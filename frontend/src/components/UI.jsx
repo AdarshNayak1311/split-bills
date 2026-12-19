@@ -15,14 +15,14 @@ export function Brand() {
 export function Avatar({ name }) {
   const colors = {
     A: "bg-teal-100 text-teal-800",
-    R: "bg-amber-100 text-amber-900",
+    P: "bg-amber-100 text-amber-900",
   };
   return (
     <span
       aria-hidden
       className={
         "inline-grid shrink-0 size-9 place-items-center rounded-full text-xs font-bold " +
-        (name.startsWith("Riya")
+        (name.startsWith("Muskan")
           ? "bg-violet-100 text-violet-800"
           : colors[name[0]] || "bg-slate-100")
       }

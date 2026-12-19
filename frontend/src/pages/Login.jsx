@@ -87,7 +87,7 @@ export default function Login({ login, notice }) {
               Choose a name to fill in both fields.
             </p>
             <div className="grid grid-cols-3 gap-2">
-              {["Amit Sharma", "Riya Verma", "Rahul Gupta"].map((name) => (
+              {["Adarsh Nayak", "Muskan Sharma", "Pragya Gupta"].map((name) => (
                 <button
                   className="demo"
                   key={name}
