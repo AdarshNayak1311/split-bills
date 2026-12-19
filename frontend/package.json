@@ -1,0 +1,23 @@
+{
+  "name": "split-bills-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --strictPort",
+    "build": "vite build",
+    "test": "node --test tests/money.test.js"
+  },
+  "dependencies": {
+    "axios": "^1.13.0",
+    "lucide-react": "^0.560.0",
+    "react": "^19",
+    "react-dom": "^19",
+    "react-router-dom": "^7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4",
+    "@vitejs/plugin-react": "^5",
+    "tailwindcss": "^4",
+    "vite": "^7"
+  }
+}

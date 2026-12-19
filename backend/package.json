@@ -1,0 +1,20 @@
+{
+  "name": "split-bills-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "seed": "node src/scripts/seed.js",
+    "test": "node --test tests/finance.test.js",
+    "test:api": "node --test tests/api.test.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3",
+    "cors": "^2",
+    "dotenv": "^17",
+    "express": "^5",
+    "jsonwebtoken": "^9",
+    "mongoose": "^9.13.6"
+  }
+}

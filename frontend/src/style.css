@@ -1,0 +1,187 @@
+@import "tailwindcss";
+@source "./";
+body {
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  background: #f2f7f6;
+  color: #142f30;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+h1,
+h2,
+h3,
+strong {
+  font-weight: 650;
+}
+h1 {
+  font-size: clamp(1.65rem, 3vw, 2rem);
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+}
+h2 {
+  font-size: 1.16rem;
+  letter-spacing: -0.025em;
+}
+p {
+  color: #566c70;
+}
+button,
+summary {
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+:focus-visible {
+  outline: 3px solid #10b981;
+  outline-offset: 3px;
+}
+button svg,
+.field svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.shell {
+  width: min(1080px, 92%);
+  margin: auto;
+}
+.row {
+  @apply flex items-center justify-between gap-4;
+}
+.primary,
+.secondary,
+.demo {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl text-sm font-semibold px-4 min-h-11 transition-colors;
+}
+.primary {
+  @apply bg-emerald-700 text-white hover:bg-emerald-800 shadow-sm;
+}
+.secondary,
+.demo {
+  @apply border border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-400;
+}
+.demo {
+  @apply flex-col lg:flex-row px-1 py-2;
+}
+.login {
+  width: min(960px, 100%);
+  border-radius: 26px;
+  overflow: hidden;
+  background: white;
+  box-shadow:
+    0 20px 65px #0e473817,
+    0 2px 6px #1246380a;
+}
+.intro {
+  @apply flex flex-col justify-between gap-8 bg-[#06574f] text-white p-6 md:p-10 lg:p-14 lg:pb-9;
+}
+.intro h1 {
+  font-size: clamp(2rem, 3.6vw, 2.75rem);
+  line-height: 1.1;
+}
+.intro p {
+  color: #d1f6ed;
+  font-size: 16px;
+}
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 14px;
+}
+input:not([type="checkbox"]),
+select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid #cedad9;
+  border-radius: 11px;
+  margin-top: 7px;
+  padding: 11px 13px;
+  font-size: 16px;
+  font-weight: 400;
+  background: white;
+  color: #133b38;
+}
+input::placeholder {
+  color: #78888a;
+  font-size: 14px;
+}
+.field {
+  display: block;
+  position: relative;
+}
+.field input:not([type="checkbox"]) {
+  padding-inline: 42px;
+}
+.field > svg,
+.field button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #647c7c;
+}
+.field > svg {
+  left: 14px;
+}
+.field button {
+  right: 0;
+  padding: 13px;
+}
+.card,
+dialog {
+  @apply min-w-0 bg-white rounded-2xl border border-slate-200 p-5 lg:p-6 shadow-sm;
+}
+dialog {
+  width: min(440px, 92%);
+  margin: auto;
+  max-height: 90dvh;
+  color: inherit;
+}
+dialog::backdrop {
+  background: #062a2980;
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.person,
+.entry {
+  @apply flex items-center gap-3 text-sm;
+}
+.person {
+  @apply border border-slate-200 p-3 rounded-xl cursor-pointer;
+}
+.person input {
+  @apply ml-auto size-5 accent-emerald-700;
+}
+.entry {
+  @apply border-b border-slate-100 last:border-0 py-4 last:pb-0;
+}
+.entry > .ml-auto {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.entry strong,
+.total {
+  font-variant-numeric: tabular-nums;
+}
+.card.total {
+  background: #06574f;
+  color: white;
+}
+.badge {
+  @apply bg-emerald-50 text-emerald-700 size-12 p-3 rounded-xl;
+}
+summary {
+  @apply text-xs font-semibold text-teal-700 mt-1 py-1;
+}
+@media (max-width: 767px) {
+  .intro:after {
+    content: "Track shared expenses and settle up with friends.";
+    font-size: 14px;
+  }
+  .intro {
+    gap: 10px;
+  }
+}
