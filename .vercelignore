@@ -1,0 +1,6 @@
+**/.env*
+.env*
+backend/
+.scratch/
+**/node_modules/
+**/dist/
