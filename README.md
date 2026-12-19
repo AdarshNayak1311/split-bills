@@ -4,6 +4,14 @@
 
 Split Bills tracks expenses for small groups of friends. Sign in as a demo user, create a group, add a shared bill and record repayments as friends settle up.
 
+## Live Demo
+
+[Open Split Bills](https://split-bills-eight.vercel.app) · [Backend API](https://split-bills-api-b3vg.onrender.com) · [API health check](https://split-bills-api-b3vg.onrender.com/health)
+
+Select a demo account on the login page or use `adarsh@example.com`, `muskan@example.com` or `pragya@example.com` with password `Demo@123`. These accounts are public. Use fictional expenses only. The first login may take about a minute while the free API wakes up.
+
+Vercel serves React from `frontend`. Axios calls Express on Render in `backend`, which stores users, groups, expenses and settlements in MongoDB Atlas. See the [deployment instructions](DEPLOYMENT.md) for service settings, environment variables and verification steps.
+
 ## Running locally
 
 Use Node.js 22.18 or newer in the Node 22 line, npm 10 or later, and a running MongoDB server. Local MongoDB on port 27017 works without Docker or an external account. Run commands from the repository root. On Windows, use `npm.cmd` if PowerShell blocks npm scripts.
